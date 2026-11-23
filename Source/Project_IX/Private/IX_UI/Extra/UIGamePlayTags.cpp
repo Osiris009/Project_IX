@@ -18,5 +18,7 @@ namespace IXGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(IXUI_Widget_OptionsScreen, "IXUI.Widget.OptionsScreen");
 	UE_DEFINE_GAMEPLAY_TAG(IXUI_Widget_ConsumableToggle, "IXUI.Widget.ConsumableToggle");
 
+	UE_DEFINE_GAMEPLAY_TAG(IXUI_Widget_PlayerHUD, "IXUI.Widget.PlayerHUD");
+	
 	UE_DEFINE_GAMEPLAY_TAG(IXUI_Image_TestImage, "IXUI.Image.TestImage");
 }

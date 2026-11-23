@@ -10,6 +10,14 @@
 #include "IX_UI/Widgets/Consumable/Widget_ConsumableSelector.h"
 #include "IX_UI/IX_UISubsystem.h"
 #include "IXProjectSettings/PIXGameUserSettings.h"
+#include "Components/InputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "EnhancedInputComponent.h"
+
+ABasePlayerController::ABasePlayerController()
+{
+	bReplicates = true;                         
+}
 
 
 void ABasePlayerController::BeginPlay()
@@ -33,6 +41,41 @@ void ABasePlayerController::BeginPlay()
 		GameUserSettings->ApplyHardwareBenchmarkResults();
 	}
 	
+	//SettingUp Enhanced Inputs
+	check(PIXMappingContext);
+	
+	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
+    	check(Subsystem);
+    	Subsystem->AddMappingContext(PIXMappingContext, 0);
+    
+    	bShowMouseCursor = true;
+    	DefaultMouseCursor = EMouseCursor::Default;
+    
+    	FInputModeGameAndUI InputModeData;
+    	InputModeData.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+    	InputModeData.SetHideCursorDuringCapture(false);
+    	SetInputMode(InputModeData);
+	
+}
+
+void ABasePlayerController::SetupInputComponent()
+{
+	Super::SetupInputComponent();
+
+	if(UEnhancedInputComponent* EIC = CastChecked<UEnhancedInputComponent>(InputComponent.Get()))
+	{
+		EIC->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ABasePlayerController::Move);
+		EIC->BindAction(LookAction, ETriggerEvent::Triggered, this, &ABasePlayerController::Look);	
+
+		/* 
+		EIC->BindAction(JumpAction, ETriggerEvent::Started, this, GetCharacter()->Jump());
+		EIC->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
+		
+		EIC->BindAction(AttackInputAction, ETriggerEvent::Triggered,
+			this, &ABasePlayerCharacter	::Input_Attack_Pressed);
+		*/
+	}
+
 }
 
 
@@ -77,6 +120,43 @@ void ABasePlayerController::EnsureConsumableSelectorCreated()
     ConsumableSelectorWidget->InitializeItems(RuntimeItems);
 }
 
+void ABasePlayerController::Move(const FInputActionValue& Value) 
+{
+	// input is a Vector2D
+	FVector2D MovementVector = Value.Get<FVector2D>();
+	
+	
+		// find out which way is forward
+	const FRotator Rotation = this->GetControlRotation();
+	const FRotator YawRotation(0, Rotation.Yaw, 0);
+
+		// get forward vector
+	const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
+
+	// get right vector 
+	const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
+
+	// add movement 
+	if (APawn* ControlledPawn = Cast<APawn>(this->GetPawn()))
+	{
+		ControlledPawn->AddMovementInput(ForwardDirection, MovementVector.Y);
+		ControlledPawn->AddMovementInput(RightDirection, MovementVector.X);
+	}
+	
+}
+
+void ABasePlayerController::Look(const FInputActionValue& Value)
+{
+	// input is a Vector2D
+	FVector2D LookAxisVector = Value.Get<FVector2D>();
+	if (this)
+	{
+		AddYawInput(LookAxisVector.X);
+		AddPitchInput(LookAxisVector.Y);
+	}
+}
+
+
 UWidget_ConsumableSelector* ABasePlayerController::GetConsumableSelector() const
 {
     return ConsumableSelectorWidget;
@@ -87,10 +167,7 @@ UWidget_ConsumableSelector* ABasePlayerController::GetConsumableSelector() const
 void ABasePlayerController::OnConsumableConfirmed(const FConsumableRuntimeData& Item)
 {
     UE_LOG(LogTemp, Log, TEXT("[Consumable] Confirmed: %s"), *Item.ItemID.ToString());
-
-    // Example:
-    // if (ADurgaCharacter* Char = Cast<ADurgaCharacter>(GetPawn()))
-    //     Char->SetActiveConsumable(Item);
+	
 }
 
 void ABasePlayerController::OnConsumableUsed(const FConsumableRuntimeData& Item)

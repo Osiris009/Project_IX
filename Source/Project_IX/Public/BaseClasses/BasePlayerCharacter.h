@@ -4,13 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "BaseClasses/PIXBaseCharacter.h"
-#include "InputActionValue.h"
+
 #include "AbilitySystemInterface.h"  
 #include "BasePlayerCharacter.generated.h"
 
 
-class UInputMappingContext;
-class UInputAction;
+
 class USpringArmComponent;
 class UCameraComponent;
 
@@ -47,41 +46,10 @@ public:
 	// The ASC needs two actors: the Owner (PlayerState) and the Avatar (the visible Character).
 	virtual void PossessedBy(AController* NewController) override;       // Server
 	virtual void OnRep_PlayerState() override;                           // Client
-
-
-	//~Inputs 
 	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
-	UInputMappingContext* DefaultInputMappingContext;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
-	UInputAction* MoveAction;
-
-	/** Look Input Action */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
-	TObjectPtr<UInputAction> LookAction;
-
-	/** Jump Input Action */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
-	TObjectPtr<UInputAction> JumpAction;
-
-	/** Sprint Input Action */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
-	TObjectPtr<UInputAction> SprintAction;
-
-	/** Attack Input Action */
-	UPROPERTY(EditDefaultsOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
-	TObjectPtr<UInputAction> AttackInputAction;
-
-
-	//~Inputs
 
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-
-	// Called to bind functionality to input
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-
 
 	// The ability system component — the brain of GAS for this actor
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GAS")
@@ -104,8 +72,7 @@ public:
 
 	// Grant all abilities in DefaultAbilities to the ASC
 	virtual void GrantDefaultAbilities();
-
-
+	
 	//Movement state	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gait")
 	EGaitState GaitState;
@@ -113,11 +80,6 @@ public:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
-
-	void Move(const FInputActionValue& Value);
-	void Look(const FInputActionValue& Value);
-	
-	// Maps our Input Action to an ability activation by tag
 	void Input_Attack_Pressed();
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))

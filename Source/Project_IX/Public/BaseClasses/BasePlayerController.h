@@ -5,10 +5,12 @@
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
 #include "IX_UI/Widgets/Consumable/ConsumableItemData.h"
+#include "InputActionValue.h"
 #include "BasePlayerController.generated.h"
 
 
-
+class UInputMappingContext;
+class UInputAction;
 class UWidget_ConsumableSelector;
 
 // Add this struct above the class — pairs an asset with its initial count
@@ -33,6 +35,9 @@ class  ABasePlayerController : public APlayerController
 	GENERATED_BODY()
 	
 public:
+	
+	ABasePlayerController();
+	
 	// ── Selector access ───────────────────────────────────────────────────
 	UFUNCTION(BlueprintPure, Category = "Consumable|Input")
 	UWidget_ConsumableSelector* GetConsumableSelector() const;
@@ -52,11 +57,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Consumable|Input")
 	void Handle_Tab_Released();
 
-	/**
-	 * Call these from your scroll input binding (gamepad stick or mouse wheel).
-	 * Each call = one discrete step. Do NOT accumulate — just call once per
-	 * input event. The selector's FInterpTo handles the smooth animation.
-	 */
+	
 	UFUNCTION(BlueprintCallable, Category = "Consumable|Input")
 	void Handle_ScrollNext();
 
@@ -82,14 +83,44 @@ public:
 protected:
 
 	virtual void BeginPlay() override;
+	
+	// Called to bind functionality to input
+	virtual void SetupInputComponent() override;
+	
 	UPROPERTY(EditDefaultsOnly, Category = "Consumable|Config")
 	TSoftClassPtr<UWidget_ConsumableSelector> ConsumableSelectorClass;
 
 	void EnsureConsumableSelectorCreated();
 
+	void Move(const FInputActionValue& Value);
+	void Look(const FInputActionValue& Value);
+	
+	// Maps our Input Action to an ability activation by tag
+	void Input_Attack_Pressed();
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* MoveAction;
+
+	/** Look Input Action */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UInputAction> LookAction;
+
+	/** Jump Input Action */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UInputAction> JumpAction;
+
+	/** Sprint Input Action */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UInputAction> SprintAction;
+
+	/** Attack Input Action */
+	UPROPERTY(EditDefaultsOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UInputAction> AttackInputAction;
+	
 private:
 	FTimerHandle TabHoldTimerHandle;
 	bool         bTabHoldDetected = false;
 	
-	
+	UPROPERTY(EditAnywhere, Category = "Input")
+	TObjectPtr<UInputMappingContext> PIXMappingContext;
 };

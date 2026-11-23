@@ -6,9 +6,7 @@
 #include "BaseClasses/PIXBaseCharacter.h"
 #include "BaseEnemyCharacter.generated.h"
 
-/**
- * 
- */
+
 UCLASS()
 class PROJECT_IX_API ABaseEnemyCharacter : public APIXBaseCharacter
 {
