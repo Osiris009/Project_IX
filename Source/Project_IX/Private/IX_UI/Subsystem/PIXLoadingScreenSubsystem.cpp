@@ -5,6 +5,7 @@
 #include "PreLoadScreenManager.h"
 #include "IXProjectSettings/PIXLoadingScreenSettings.h"
 #include "Blueprint/UserWidget.h"
+#include "GameFramework/HUD.h"
 #include "IX_UI/PIXLoadingScreenInterface.h"
 
 bool UPIXLoadingScreenSubsystem::ShouldCreateSubsystem(UObject* Outer) const
@@ -274,7 +275,20 @@ void UPIXLoadingScreenSubsystem::NotifyLoadingScreenVisibilityChanged(bool bIsVi
 					}
 				}
 			}
-			
+			if (AHUD* OwningHUD = PC->GetHUD())
+			{
+				if (OwningHUD->Implements<UPIXLoadingScreenInterface>())
+				{
+					if (bIsVisible)
+					{
+						IPIXLoadingScreenInterface::Execute_OnLoadingScreenActivated(OwningHUD);
+					}
+					else
+					{
+						IPIXLoadingScreenInterface::Execute_OnLoadingScreenDeactivated(OwningHUD);
+					}
+				}
+			}
 		}
 		
 		//The Code for notify other objects in the world can be implemented here

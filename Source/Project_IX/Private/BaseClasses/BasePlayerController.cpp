@@ -48,13 +48,10 @@ void ABasePlayerController::BeginPlay()
     	check(Subsystem);
     	Subsystem->AddMappingContext(PIXMappingContext, 0);
     
-    	bShowMouseCursor = true;
+    	bShowMouseCursor = false;
     	DefaultMouseCursor = EMouseCursor::Default;
     
-    	FInputModeGameAndUI InputModeData;
-    	InputModeData.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-    	InputModeData.SetHideCursorDuringCapture(false);
-    	SetInputMode(InputModeData);
+    	
 	
 }
 

@@ -3,3 +3,15 @@
 
 #include "BaseClasses/BaseEnemyCharacter.h"
 
+void ABaseEnemyCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+}
+
+void ABaseEnemyCharacter::HightLightActor()
+{
+}
+
+void ABaseEnemyCharacter::UnhightLightActor()
+{
+}
