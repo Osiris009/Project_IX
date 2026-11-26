@@ -21,5 +21,5 @@ public:
 	UBaseGameplayAbility();
 
 	// A helper to safely get our custom ASC from the current ability spec
-	class UPIXAbilitySystemComponent* GetPIXAbilitySystemComponent() const;
+	class UIXAbilitySystemComponent* GetPIXAbilitySystemComponent() const;
 };

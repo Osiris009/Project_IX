@@ -13,6 +13,7 @@
 #include "Components/InputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
+#include "IXInterface/EnemyInterface.h"
 
 ABasePlayerController::ABasePlayerController()
 {
@@ -54,6 +55,12 @@ void ABasePlayerController::BeginPlay()
     	
 	
 }
+
+void ABasePlayerController::PlayerTick(float DeltaTime)
+{
+	Super::PlayerTick(DeltaTime);
+}
+
 
 void ABasePlayerController::SetupInputComponent()
 {
@@ -150,6 +157,64 @@ void ABasePlayerController::Look(const FInputActionValue& Value)
 	{
 		AddYawInput(LookAxisVector.X);
 		AddPitchInput(LookAxisVector.Y);
+	}
+}
+
+void ABasePlayerController::CursorTrace()
+{
+	FHitResult CursorHitResult;
+	GetHitResultUnderCursor(ECC_Visibility, false ,CursorHitResult);
+	if (!CursorHitResult.bBlockingHit) return;
+	
+	LastActor = ThisActor;
+	ThisActor = CursorHitResult.GetActor();
+	
+	/**
+	 * Line trace from cursor. There are several scenarios:
+	 *  A. LastActor is null && ThisActor is null
+	 *		- Do nothing
+	 *	B. LastActor is null && ThisActor is valid
+	 *		- Highlight ThisActor
+	 *	C. LastActor is valid && ThisActor is null
+	 *		- UnHighlight LastActor
+	 *	D. Both actors are valid, but LastActor != ThisActor
+	 *		- UnHighlight LastActor, and Highlight ThisActor
+	 *	E. Both actors are valid, and are the same actor
+	 *		- Do nothing
+	 */
+
+	if (LastActor == nullptr)
+	{
+		if (ThisActor != nullptr)
+		{
+			// Case B
+			ThisActor->HightLightActor();
+		}
+		else
+		{
+			// Case A - both are null, do nothing
+		}
+	}
+	else // LastActor is valid
+	{
+		if (ThisActor == nullptr)
+		{
+			// Case C
+			LastActor->UnhightLightActor();
+		}
+		else // both actors are valid
+		{
+			if (LastActor != ThisActor)
+			{
+				// Case D
+				LastActor->UnhightLightActor();
+				ThisActor->HightLightActor();
+			}
+			else
+			{
+				// Case E - do nothing
+			}
+		}
 	}
 }
 

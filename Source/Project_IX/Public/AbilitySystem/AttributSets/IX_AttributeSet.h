@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "AttributeSet.h"
 #include "AbilitySystemComponent.h"
-#include "AS_CharacterAttributs.generated.h"
+#include "IX_AttributeSet.generated.h"
 
 // This macro pair generates getter/setter/initter boilerplate for every
 // attribute. Writing this by hand for every stat is tedious and error-prone,
@@ -19,13 +19,13 @@
     GAMEPLAYATTRIBUTE_VALUE_INITTER(PropertyName)
 
 UCLASS()
-class PROJECT_IX_API UAS_CharacterAttributs : public UAttributeSet
+class PROJECT_IX_API UIX_AttributeSet : public UAttributeSet
 {
 	GENERATED_BODY()
 	
 public:
 
-	UAS_CharacterAttributs();
+	UIX_AttributeSet();
 
 
 	//Replicated properties
@@ -35,20 +35,20 @@ public:
 	//Health
 	UPROPERTY(BlueprintReadOnly, Category = "HealthAttributes", ReplicatedUsing = OnRep_Health)
 	FGameplayAttributeData Health; 
-	ATTRIBUTE_ACCESSORS(UAS_CharacterAttributs, Health)
+	ATTRIBUTE_ACCESSORS(UIX_AttributeSet, Health)
 
 	UPROPERTY(BlueprintReadOnly, Category = "HealthAttributes", ReplicatedUsing = OnRep_MaxHealth)
 	FGameplayAttributeData MaxHealth;
-	ATTRIBUTE_ACCESSORS(UAS_CharacterAttributs, MaxHealth)
+	ATTRIBUTE_ACCESSORS(UIX_AttributeSet, MaxHealth)
 
 	//Stamina
 	UPROPERTY(BlueprintReadOnly, Category = "StaminaAttributes", ReplicatedUsing = OnRep_Stamina)
 	FGameplayAttributeData Stamina;
-	ATTRIBUTE_ACCESSORS(UAS_CharacterAttributs, Stamina)
+	ATTRIBUTE_ACCESSORS(UIX_AttributeSet, Stamina)
 
-		UPROPERTY(BlueprintReadOnly, Category = "StaminaAttributes", ReplicatedUsing = OnRep_MaxStamina)
+	UPROPERTY(BlueprintReadOnly, Category = "StaminaAttributes", ReplicatedUsing = OnRep_MaxStamina)
 	FGameplayAttributeData MaxStamina;
-	ATTRIBUTE_ACCESSORS(UAS_CharacterAttributs, MaxStamina)
+	ATTRIBUTE_ACCESSORS(UIX_AttributeSet, MaxStamina)
 
 protected:
 	// Critical override — this is where we CLAMP values.

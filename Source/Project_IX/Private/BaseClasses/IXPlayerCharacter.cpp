@@ -1,19 +1,19 @@
 
 
-#include "BaseClasses/BasePlayerCharacter.h"
+#include "BaseClasses/IXPlayerCharacter.h"
 
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 
-#include "AbilitySystem/PIXAbilitySystemComponent.h"
+#include "AbilitySystem/IXAbilitySystemComponent.h"
 #include "GameplayAbilitySpec.h"
 #include "AbilitySystem/PIXPlayerState.h"
-#include "AbilitySystem/AttributSets/AS_CharacterAttributs.h"
+#include "AbilitySystem/AttributSets/IX_AttributeSet.h"
 
 
 
 
-ABasePlayerCharacter::ABasePlayerCharacter()
+AIXPlayerCharacter::AIXPlayerCharacter()
 {
 	PrimaryActorTick.bCanEverTick = true;
 
@@ -27,24 +27,17 @@ ABasePlayerCharacter::ABasePlayerCharacter()
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName); // Attach the camera to the end of the boom and let the boom adjust to match the controller orientation
 	FollowCamera->bUsePawnControlRotation = false; // Camera does not rotate relative to arm
-
-	// Create the Ability System Component
 	
-
 	// Replication Mode:
 	// - Full:    Replicate all GEs to all clients (for player-controlled characters)
 	// - Mixed:   Only replicate GEs to owning client (used with PlayerState ASC pattern)
 	// - Minimal: Don't replicate GEs to any clients (for AI, minions)
-	
+	 
 }
 
-UAbilitySystemComponent* ABasePlayerCharacter::GetAbilitySystemComponent() const
-{
-	return PIXAbilitySystemComponent;
-}
 
 // Called on the SERVER when a controller possesses this character
-void ABasePlayerCharacter::PossessedBy(AController* NewController)
+void AIXPlayerCharacter::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
 	// Server GAS init
@@ -55,7 +48,7 @@ void ABasePlayerCharacter::PossessedBy(AController* NewController)
 
 
 // Called on the OWNING CLIENT when PlayerState replicates down
-void ABasePlayerCharacter::OnRep_PlayerState()
+void AIXPlayerCharacter::OnRep_PlayerState()
 {
 	Super::OnRep_PlayerState();
 	// Client GAS init
@@ -64,27 +57,27 @@ void ABasePlayerCharacter::OnRep_PlayerState()
   
 
 
-void ABasePlayerCharacter::InitGas()
+void AIXPlayerCharacter::InitGas()
 {
 	APIXPlayerState* PS = GetPlayerState<APIXPlayerState>();
 	if (!PS) return;
 
+	AbilitySystemComponent->InitAbilityActorInfo(PS, this);
 	// Cache the pointer to the ASC from PlayerState
-	PIXAbilitySystemComponent = PS->GetPIXAbilitySystemComponent();
-	ChAttributeSet = PS->GetAttributeSet();
+	AbilitySystemComponent = PS->GetAbilitySystemComponent();
+	AttributeSet = PS->GetAttributeSet();
 
 	// This call tells the ASC who owns it (PlayerState) and who
    // is the visible avatar in the world (this Character).
    // GAS uses both internally � Owner for replication,
    // Avatar for targeting and animations.
-	PIXAbilitySystemComponent->InitAbilityActorInfo(PS, this);
 
 }
 
-void ABasePlayerCharacter::GrantDefaultAbilities()
+void AIXPlayerCharacter::GrantDefaultAbilities()
 {
 	// Only grant on server � GAS replicates ability specs to clients
-	if (!HasAuthority() || !PIXAbilitySystemComponent) return;
+	if (!HasAuthority() || !AbilitySystemComponent) return;
 
 
 	for (const TSubclassOf<UGameplayAbility>& AbilityClass : DefaultAbilities)
@@ -95,39 +88,28 @@ void ABasePlayerCharacter::GrantDefaultAbilities()
 		// It stores the class, level, and how it was activated.
 		// Binding input is done here via the InputID parameter.
 		FGameplayAbilitySpec AbilitySpec(AbilityClass, 1);
-		PIXAbilitySystemComponent->GiveAbility(AbilitySpec);
+		AbilitySystemComponent->GiveAbility(AbilitySpec);
 	}
 }
 
 // Called when the game starts or when spawned
-void ABasePlayerCharacter::BeginPlay()
+void AIXPlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	
 }
 
 
-
-void ABasePlayerCharacter::Input_Attack_Pressed()
+void AIXPlayerCharacter::Input_Attack_Pressed()
 {
-	if (!PIXAbilitySystemComponent) return;
-
-	// Activate by tag � this is the preferred AAA pattern.
-	// You don't hardcode a class reference; you ask GAS to
-	// activate whatever ability has this tag.
-	FGameplayTagContainer TagContainer;
-	TagContainer.AddTag(
-		FGameplayTag::RequestGameplayTag(FName("Ability.Attack.Melee")));
-
-	PIXAbilitySystemComponent->TryActivateAbilitiesByTag(TagContainer);
+	
 }
 
 // Called every frame
-void ABasePlayerCharacter::Tick(float DeltaTime)
+void AIXPlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
 }
 
-// Called to bind functionality to input
 

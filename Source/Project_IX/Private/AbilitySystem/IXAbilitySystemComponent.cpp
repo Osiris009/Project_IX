@@ -1,10 +1,10 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "AbilitySystem/PIXAbilitySystemComponent.h"
+#include "AbilitySystem/IXAbilitySystemComponent.h"
 
 
-UPIXAbilitySystemComponent::UPIXAbilitySystemComponent()
+UIXAbilitySystemComponent::UIXAbilitySystemComponent()
 {
 	// Constructor logic here
     // GAS supports server-authoritative replication with client prediction.
@@ -12,7 +12,7 @@ UPIXAbilitySystemComponent::UPIXAbilitySystemComponent()
     // the owning client fully, and to other clients in a minimal form.
     ReplicationMode = EGameplayEffectReplicationMode::Mixed;
 }
-void UPIXAbilitySystemComponent::InitAbilityActorInfo(AActor* InOwnerActor, AActor* InAvatarActor)
+void UIXAbilitySystemComponent::InitAbilityActorInfo(AActor* InOwnerActor, AActor* InAvatarActor)
 {
     Super::InitAbilityActorInfo(InOwnerActor, InAvatarActor);
 	// Additional initialization logic can be added here if needed

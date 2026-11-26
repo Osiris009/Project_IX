@@ -8,8 +8,8 @@
 #include "PIXPlayerState.generated.h"
 
 
-class UPIXAbilitySystemComponent;
-class UAS_CharacterAttributs;
+class UAbilitySystemComponent;
+class UAttributeSet;
 
 
 UCLASS()
@@ -25,16 +25,14 @@ public:
 	// Every actor that participates in GAS must implement this.
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 	
-	UPIXAbilitySystemComponent* GetPIXAbilitySystemComponent() const;
-
-	UAS_CharacterAttributs* GetAttributeSet() const;
+	UAttributeSet* GetAttributeSet() const { return AttributeSet; }
 
 protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GAS")
-	TObjectPtr<UPIXAbilitySystemComponent> PIXAbilitySystemComponent;
+	TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent;
 
 	// AttributeSet also lives on PlayerState for the same reason
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GAS")
-	TObjectPtr<UAS_CharacterAttributs> AttributeSet;
+	TObjectPtr<UAttributeSet> AttributeSet;
 };

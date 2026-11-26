@@ -4,19 +4,17 @@
 
 #include "CoreMinimal.h"
 #include "AbilitySystemComponent.h"
-#include "PIXAbilitySystemComponent.generated.h"
+#include "IXAbilitySystemComponent.generated.h"
 
-/**
- * 
- */
+
 UCLASS()
-class PROJECT_IX_API UPIXAbilitySystemComponent : public UAbilitySystemComponent
+class PROJECT_IX_API UIXAbilitySystemComponent : public UAbilitySystemComponent
 {
 	GENERATED_BODY()
 	
 public:
 
-	UPIXAbilitySystemComponent();
+	UIXAbilitySystemComponent();
 
 	// Called once abilities have been granted and the ASC is fully initialized.
   // You'll add more initialization logic here in later sections.

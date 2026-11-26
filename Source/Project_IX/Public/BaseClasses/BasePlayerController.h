@@ -12,6 +12,7 @@
 class UInputMappingContext;
 class UInputAction;
 class UWidget_ConsumableSelector;
+class IEnemyInterface;
 
 // Add this struct above the class — pairs an asset with its initial count
 USTRUCT(BlueprintType)
@@ -27,6 +28,8 @@ struct FConsumableSlotConfig
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	int32 InitialCount = 0;
 };
+
+
 
 
 UCLASS()
@@ -83,6 +86,7 @@ public:
 protected:
 
 	virtual void BeginPlay() override;
+	virtual void PlayerTick(float DeltaTime) override;
 	
 	// Called to bind functionality to input
 	virtual void SetupInputComponent() override;
@@ -123,4 +127,16 @@ private:
 	
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputMappingContext> PIXMappingContext;
+	
+	//This function was used in S.U. Topdown RPG curse which I don't need but writing because i like to code or maybe when 
+	//I think to convert it into top down then maybe I'll use it 
+	
+	UFUNCTION()
+	void CursorTrace();
+	
+	TScriptInterface<IEnemyInterface>LastActor;
+	TScriptInterface<IEnemyInterface>ThisActor;
+	
+	
+	
 };

@@ -14,6 +14,7 @@ class PROJECT_IX_API ABaseEnemyCharacter : public APIXBaseCharacter, public IEne
 	GENERATED_BODY()
 	
 public:
+	ABaseEnemyCharacter();
 	
 	virtual void BeginPlay() override;
 	

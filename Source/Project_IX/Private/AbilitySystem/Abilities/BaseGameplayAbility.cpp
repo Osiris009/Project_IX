@@ -2,7 +2,7 @@
 
 
 #include "AbilitySystem/Abilities/BaseGameplayAbility.h"
-#include "AbilitySystem/PIXAbilitySystemComponent.h"
+#include "AbilitySystem/IXAbilitySystemComponent.h"
 
 
 UBaseGameplayAbility::UBaseGameplayAbility()
@@ -22,11 +22,11 @@ UBaseGameplayAbility::UBaseGameplayAbility()
     InstancingPolicy = EGameplayAbilityInstancingPolicy::InstancedPerActor;
 }
 
-UPIXAbilitySystemComponent* UBaseGameplayAbility::GetPIXAbilitySystemComponent() const
+UIXAbilitySystemComponent* UBaseGameplayAbility::GetPIXAbilitySystemComponent() const
 {
     // Get the actor info for this ability
    
     // Cast the AbilitySystemComponent to our custom type
-    return Cast<UPIXAbilitySystemComponent>(GetAbilitySystemComponentFromActorInfo());
+    return Cast<UIXAbilitySystemComponent>(GetAbilitySystemComponentFromActorInfo());
 }
 

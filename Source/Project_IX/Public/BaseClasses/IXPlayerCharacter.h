@@ -5,16 +5,13 @@
 #include "CoreMinimal.h"
 #include "BaseClasses/PIXBaseCharacter.h"
 
-#include "AbilitySystemInterface.h"  
-#include "BasePlayerCharacter.generated.h"
+#include "IXPlayerCharacter.generated.h"
 
 
 
 class USpringArmComponent;
 class UCameraComponent;
 
-class UPIXAbilitySystemComponent;
-class UAS_CharacterAttributs;
 class UGameplayAbility;
 class UGameplayEffect;
 
@@ -29,36 +26,21 @@ enum class EGaitState : uint8
 
 
 UCLASS()
-class PROJECT_IX_API ABasePlayerCharacter : public APIXBaseCharacter, public IAbilitySystemInterface
+class PROJECT_IX_API AIXPlayerCharacter : public APIXBaseCharacter
 {
 	GENERATED_BODY()
 
 public:
 	// Sets default values for this character's properties
-	ABasePlayerCharacter();
-	
-
-	//~ Begin IAbilitySystemInterface
-	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
-	//~ End IAbilitySystemInterface
+	AIXPlayerCharacter();
 
 	// Called by the Character to hand its identity to the ASC.
 	// The ASC needs two actors: the Owner (PlayerState) and the Avatar (the visible Character).
 	virtual void PossessedBy(AController* NewController) override;       // Server
 	virtual void OnRep_PlayerState() override;                           // Client
 	
-
-	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-
-	// The ability system component — the brain of GAS for this actor
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GAS")
-	TObjectPtr<UPIXAbilitySystemComponent> PIXAbilitySystemComponent;
 	
-	// The attribute set — we'll create this in Section 3
-	UPROPERTY()
-	TObjectPtr<UAS_CharacterAttributs> ChAttributeSet;
-
 	// Abilities to grant on spawn
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GAS|Abilities")
 	TArray<TSubclassOf<UGameplayAbility>> DefaultAbilities;
@@ -66,9 +48,6 @@ public:
 	// Effects to apply on spawn (e.g., set initial attribute values)
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GAS|Effects")
 	TArray<TSubclassOf<UGameplayEffect>> DefaultEffects;
-
-	// Called on both server and client once PlayerState is valid
-	virtual void InitGas();
 
 	// Grant all abilities in DefaultAbilities to the ASC
 	virtual void GrantDefaultAbilities();
@@ -88,4 +67,9 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
 	UCameraComponent* FollowCamera;
 
+private:	
+	
+	// Called on both server and client once PlayerState is valid for initializing ASC and AttributeSets
+	virtual void InitGas();
+	
 };
