@@ -50,6 +50,14 @@ public:
 	FGameplayAttributeData MaxStamina;
 	ATTRIBUTE_ACCESSORS(UIX_AttributeSet, MaxStamina)
 
+	UPROPERTY(BlueprintReadOnly, Category = "ManaAttributes", ReplicatedUsing = OnRep_Mana)
+	FGameplayAttributeData Mana;
+	ATTRIBUTE_ACCESSORS(UIX_AttributeSet, Mana)
+
+	UPROPERTY(BlueprintReadOnly, Category = "ManaAttributes", ReplicatedUsing = OnRep_MaxMana)
+	FGameplayAttributeData MaxMana;
+	ATTRIBUTE_ACCESSORS(UIX_AttributeSet, MaxMana)
+	
 protected:
 	// Critical override — this is where we CLAMP values.
    // Called BEFORE a GameplayEffect modification is applied.
@@ -63,14 +71,20 @@ protected:
 	virtual void PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data) override;
 
 	UFUNCTION()//RepNotify function for Health
-	void OnRep_Health(const FGameplayAttributeData& OldHealth);
+	void OnRep_Health(const FGameplayAttributeData& OldHealth) const;
 
 	UFUNCTION()//RepNotify function for MaxHealthS
-	void OnRep_MaxHealth(const FGameplayAttributeData& OldMaxHealth);
+	void OnRep_MaxHealth(const FGameplayAttributeData& OldMaxHealth) const;
 
 	UFUNCTION()//RepNotify function for Stamina
-	void OnRep_Stamina(const FGameplayAttributeData& OldStamina);
+	void OnRep_Stamina(const FGameplayAttributeData& OldStamina) const;
 
 	UFUNCTION()//RepNotify function for MaxStamina
-		void OnRep_MaxStamina(const FGameplayAttributeData& OldMaxStamina);
+	void OnRep_MaxStamina(const FGameplayAttributeData& OldMaxStamina) const;
+	
+	UFUNCTION()//RepNotify function for Mana
+	void OnRep_Mana(const FGameplayAttributeData& OldMana) const;
+
+	UFUNCTION()//RepNotify function for MaxMana
+	void OnRep_MaxMana(const FGameplayAttributeData& OldMaxMana) const;
 };

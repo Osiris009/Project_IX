@@ -12,7 +12,10 @@ UIX_AttributeSet::UIX_AttributeSet()
 	InitHealth(100.f);
 	InitMaxHealth(100.f);
 	InitStamina(100.f);
-	InitMaxStamina(100.f); //Simple initialize the attributes to 100.0f, this will be changed by the GameplayEffect applied at spawn.
+	InitMaxStamina(100.f);
+	//Simple initialize the attributes to 100.0f, this will be changed by the GameplayEffect applied at spawn.
+	InitMana(100.f);
+	InitMaxMana(100.f);
 }
 
 void UIX_AttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -31,6 +34,9 @@ void UIX_AttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out
 
 	DOREPLIFETIME_CONDITION_NOTIFY(UIX_AttributeSet, MaxStamina, COND_None, REPNOTIFY_Always);
 
+	DOREPLIFETIME_CONDITION_NOTIFY(UIX_AttributeSet, Mana, COND_None, REPNOTIFY_Always);
+	
+	DOREPLIFETIME_CONDITION_NOTIFY(UIX_AttributeSet, MaxMana, COND_None, REPNOTIFY_Always);
 
 }
 
@@ -61,23 +67,34 @@ void UIX_AttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbac
    // (this is where damage->death logic and UI broadcast hooks live)
 }
 
-void UIX_AttributeSet::OnRep_Health(const FGameplayAttributeData& OldHealth)
+void UIX_AttributeSet::OnRep_Health(const FGameplayAttributeData& OldHealth) const 
 {
+	// GAMEPLAYATTRIBUTE_REPNOTIFY For Inform ASC of the change So it can do Under the hood Bookkeeping of networking 
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UIX_AttributeSet, Health, OldHealth);
 }
 
-void UIX_AttributeSet::OnRep_MaxHealth(const FGameplayAttributeData& OldMaxHealth)
+void UIX_AttributeSet::OnRep_MaxHealth(const FGameplayAttributeData& OldMaxHealth) const
 {
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UIX_AttributeSet, MaxHealth, OldMaxHealth);
 }
 
-void UIX_AttributeSet::OnRep_Stamina(const FGameplayAttributeData& OldStamina)
+void UIX_AttributeSet::OnRep_Stamina(const FGameplayAttributeData& OldStamina) const
 {
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UIX_AttributeSet, Stamina, OldStamina);	
 }
 
-void UIX_AttributeSet::OnRep_MaxStamina(const FGameplayAttributeData& OldMaxStamina)
+void UIX_AttributeSet::OnRep_MaxStamina(const FGameplayAttributeData& OldMaxStamina) const
 {
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UIX_AttributeSet, MaxStamina, OldMaxStamina);
+}
+
+void UIX_AttributeSet::OnRep_Mana(const FGameplayAttributeData& OldMana) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UIX_AttributeSet, Mana, OldMana);
+}
+
+void UIX_AttributeSet::OnRep_MaxMana(const FGameplayAttributeData& OldMaxMana) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UIX_AttributeSet, MaxMana, OldMaxMana);
 }
 
