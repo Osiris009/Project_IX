@@ -9,8 +9,8 @@
 #include "GameplayAbilitySpec.h"
 #include "AbilitySystem/PIXPlayerState.h"
 #include "AbilitySystem/AttributSets/IX_AttributeSet.h"
-
-
+#include "BaseClasses/BasePIXHUDClass.h"
+#include "BaseClasses/BasePlayerController.h"
 
 
 AIXPlayerCharacter::AIXPlayerCharacter()
@@ -62,15 +62,26 @@ void AIXPlayerCharacter::InitGas()
 	APIXPlayerState* PS = GetPlayerState<APIXPlayerState>();
 	if (!PS) return;
 
-	AbilitySystemComponent->InitAbilityActorInfo(PS, this);
 	// Cache the pointer to the ASC from PlayerState
 	AbilitySystemComponent = PS->GetAbilitySystemComponent();
 	AttributeSet = PS->GetAttributeSet();
 
 	// This call tells the ASC who owns it (PlayerState) and who
-   // is the visible avatar in the world (this Character).
-   // GAS uses both internally � Owner for replication,
-   // Avatar for targeting and animations.
+	// is the visible avatar in the world (this Character).
+	// GAS uses both internally � Owner for replication,
+	// Avatar for targeting and animations.
+	if (!AbilitySystemComponent) return;
+
+	AbilitySystemComponent->InitAbilityActorInfo(PS, this);
+	
+	if(ABasePlayerController* PlayerController = Cast<ABasePlayerController>(GetController()))
+	{
+		if(ABasePIXHUDClass* PlayerHUD = Cast<ABasePIXHUDClass>(PlayerController->GetHUD()))
+		{
+			PlayerHUD->InitPlayerHud(PlayerController,PS,AbilitySystemComponent,AttributeSet);
+		}
+	}
+	
 
 }
 

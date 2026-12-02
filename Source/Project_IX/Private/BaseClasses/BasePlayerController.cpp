@@ -44,13 +44,14 @@ void ABasePlayerController::BeginPlay()
 	
 	//SettingUp Enhanced Inputs
 	check(PIXMappingContext);
-	
+	 
 	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
-    	check(Subsystem);
-    	Subsystem->AddMappingContext(PIXMappingContext, 0);
-    
-    	bShowMouseCursor = false;
-    	DefaultMouseCursor = EMouseCursor::Default;
+	if(Subsystem)
+	{
+    		Subsystem->AddMappingContext(PIXMappingContext, 0);
+	}
+	bShowMouseCursor = false;
+	DefaultMouseCursor = EMouseCursor::Default;
     
     	
 	
@@ -236,7 +237,7 @@ void ABasePlayerController::OnConsumableUsed(const FConsumableRuntimeData& Item)
 {
     UE_LOG(LogTemp, Log, TEXT("[Consumable] Used: %s  Type: %d"),
         *Item.ItemID.ToString(), (int32)Item.Type);
-
+	
     switch (Item.Type)
     {
     case EConsumableType::Herb:

@@ -19,23 +19,21 @@ AIXEffectActor::AIXEffectActor()
 	Sphere = CreateDefaultSubobject<USphereComponent>("Sphere");
 	Sphere->SetupAttachment(GetRootComponent());
 	
-	
-	
 }
 
 void AIXEffectActor::OnOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	//TODO : Change in to the Gameplay Effect 
+	//TODO : Change in to the Gameplay Effect When Learn 
 	
-	if(IAbilitySystemInterface* ASCInterface = Cast<IAbilitySystemInterface>(OtherActor))
+	if (IAbilitySystemInterface* ASCInterface = Cast<IAbilitySystemInterface>(OtherActor))
 	{
-		const UIX_AttributeSet* IXAttributeSet = Cast<UIX_AttributeSet>(ASCInterface->GetAbilitySystemComponent()->GetAttributeSet(UIX_AttributeSet::StaticClass()));
-		
-		UIX_AttributeSet* MutableIxAttributeSet = const_cast<UIX_AttributeSet*>(IXAttributeSet);
-		MutableIxAttributeSet->SetHealth(IXAttributeSet->GetHealth()+ 25.f);
+		const UIX_AttributeSet* AuraAttributeSet = Cast<UIX_AttributeSet>(ASCInterface->GetAbilitySystemComponent()->GetAttributeSet(UIX_AttributeSet::StaticClass()));
+
+		UIX_AttributeSet* MutableAuraAttributeSet = const_cast<UIX_AttributeSet*>(AuraAttributeSet);
+		MutableAuraAttributeSet->SetHealth(AuraAttributeSet->GetHealth() + 25.f);
 		Destroy();
-	}
+	}     
 	
 }
 

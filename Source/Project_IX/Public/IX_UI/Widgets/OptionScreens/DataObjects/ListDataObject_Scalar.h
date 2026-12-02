@@ -45,4 +45,5 @@ private:
 
 	virtual void OnEditDependencyDataModified(UListDataObject_Base* ModifiedDependencyData, EOptionListDataModifyReason ModifyReason) override ;
 	
+
 };

@@ -9,7 +9,7 @@ UIX_AttributeSet::UIX_AttributeSet()
 	// Sensible defaults � real values typically come from a
    // GameplayEffect applied at spawn (we'll do this properly in 3.x Part 2)
 
-	InitHealth(100.f);
+	InitHealth(50.f);
 	InitMaxHealth(100.f);
 	InitStamina(100.f);
 	InitMaxStamina(100.f);
