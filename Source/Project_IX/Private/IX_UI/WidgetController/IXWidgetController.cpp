@@ -11,3 +11,11 @@ void UIXWidgetController::SetWidgetControllerParams(const FWidgetControllerParam
 	AbilitySystemComponent = WCParams.AbilitySystemComponent;
 	AttributeSet = WCParams.AttributeSet;
 }
+
+void UIXWidgetController::BroadcastInitValues()
+{
+}
+
+void UIXWidgetController::BindCallbacksToDependencies()
+{
+}

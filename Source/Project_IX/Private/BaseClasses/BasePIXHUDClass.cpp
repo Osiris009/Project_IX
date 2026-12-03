@@ -10,6 +10,7 @@ UWC_PlayerHud* ABasePIXHUDClass::GetPlayerHUDWidgetController(const FWidgetContr
 	{
 		PlayerHUDWidgetController = NewObject<UWC_PlayerHud>(this, WC_PlayerHudClass);
 		PlayerHUDWidgetController->SetWidgetControllerParams(WCParams);
+		PlayerHUDWidgetController->BindCallbacksToDependencies();
 		
 		return PlayerHUDWidgetController;
 	}
