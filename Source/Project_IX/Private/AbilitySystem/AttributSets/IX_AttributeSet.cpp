@@ -2,6 +2,8 @@
 
 
 #include "AbilitySystem/AttributSets/IX_AttributeSet.h"
+
+#include "GameplayEffectExtension.h"
 #include "Net/UnrealNetwork.h" 
 
 UIX_AttributeSet::UIX_AttributeSet()
@@ -65,6 +67,30 @@ void UIX_AttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbac
 	Super::PostGameplayEffectExecute(Data);
 	// We'll build this out fully in Section 3 Part 2 and Section 7
    // (this is where damage->death logic and UI broadcast hooks live)
+	
+	if (Data.EvaluatedData.Attribute == GetDamageAttribute())
+	{
+		// Read how much damage came in, then immediately zero the meta attribute
+		const float LocalDamage = GetDamage();
+		SetDamage(0.f);
+
+		if (LocalDamage > 0.f)
+		{
+			// Apply it to real Health, clamped to valid range.
+			const float NewHealth = FMath::Clamp(
+				GetHealth() - LocalDamage, 0.f, GetMaxHealth());
+			SetHealth(NewHealth);
+
+			// Death detection — the hook we promised in Part 1.
+			// We'll flesh out the death response fully in Section 7.
+			if (NewHealth <= 0.f)
+			{
+				// e.g. broadcast an OnDeath delegate, grant a "Dead" tag, etc.
+				UE_LOG(LogTemp, Warning, TEXT("%s has died."),
+					*Data.Target.GetAvatarActor()->GetName());
+			}
+		}
+	}
 }
 
 void UIX_AttributeSet::OnRep_Health(const FGameplayAttributeData& OldHealth) const 

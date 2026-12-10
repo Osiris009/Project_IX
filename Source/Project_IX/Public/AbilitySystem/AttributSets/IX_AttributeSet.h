@@ -41,6 +41,13 @@ public:
 	FGameplayAttributeData MaxHealth;
 	ATTRIBUTE_ACCESSORS(UIX_AttributeSet, MaxHealth)
 
+	// ---- Meta Attributes (NOT replicated, transient) ----
+	// Damage is an "inbox". Effects add to it; PostGameplayEffectExecute
+	// consumes it and applies the result to Health. It resets every time.
+	UPROPERTY(BlueprintReadOnly, Category="Meta")
+	FGameplayAttributeData Damage;
+	ATTRIBUTE_ACCESSORS(UIX_AttributeSet, Damage)
+	
 	//Stamina
 	UPROPERTY(BlueprintReadOnly, Category = "StaminaAttributes", ReplicatedUsing = OnRep_Stamina)
 	FGameplayAttributeData Stamina;

@@ -6,8 +6,9 @@
 
 #include "AbilitySystemComponent.h"
 #include "AbilitySystemBlueprintLibrary.h"
+#include "AbilitySystem/IXAbilitySystemComponent.h"
 
-#include "GameFramework/DamageType.h"
+
 
 UGA_Attack::UGA_Attack()
 {
@@ -30,10 +31,25 @@ void UGA_Attack::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
         EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
         return;
     }
+	
+	//Local Var ASC
+	UAbilitySystemComponent* ASC =  Cast<UIXAbilitySystemComponent>(GetPIXAbilitySystemComponent());
+	
+	//1. Build an effect context — records WHO caused this (for kill credit, etc.)
+	FGameplayEffectContextHandle Context = ASC->MakeEffectContext();
+	Context.AddSourceObject(this);
+	
+	// 2. Build the spec from our GE_Damage class (exposed as a UPROPERTY on the ability)
+	//FGameplayEffectSpecHandle SpecHandle = ASC->MakeOutgoingSpec( DamageEffectClass, GetAbilityLevel(), Context)
+	
     // Perform the actual attack
     // End the ability — in a real game, you'd wait for the montage to finish
     // We'll add AbilityTasks for that in Section 4
-    EndAbility(Handle, ActorInfo, ActivationInfo, true, false);
+	UE_LOG(LogTemp, Log, TEXT("Melee Attack activated by: %s"),
+	  *GetAvatarActorFromActorInfo()->GetName());
+
+	// End the ability immediately (no async tasks yet)
+	EndAbility(Handle, ActorInfo, ActivationInfo, true, false);
 }   
 
 void UGA_Attack::EndAbility(

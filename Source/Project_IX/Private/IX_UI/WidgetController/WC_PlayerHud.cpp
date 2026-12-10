@@ -25,7 +25,7 @@ void UWC_PlayerHud::BindCallbacksToDependencies()
 		GetIXAttributeSet()->GetMaxHealthAttribute()).AddUObject(this, &ThisClass::MaxHealthChanged);
 }
 
-
+          
 
 void UWC_PlayerHud::HealthChanged(const FOnAttributeChangeData& Data) const
 {
