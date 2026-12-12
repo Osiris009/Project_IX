@@ -16,7 +16,7 @@ UIX_AttributeSet::UIX_AttributeSet()
 	InitStamina(100.f);
 	InitMaxStamina(100.f);
 	//Simple initialize the attributes to 100.0f, this will be changed by the GameplayEffect applied at spawn.
-	InitMana(100.f);
+	InitMana(50.f);
 	InitMaxMana(100.f);
 }
 

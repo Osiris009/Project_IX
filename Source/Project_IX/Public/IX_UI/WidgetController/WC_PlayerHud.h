@@ -8,8 +8,11 @@
 
 class UIX_AttributeSet;
 struct FOnAttributeChangeData;
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHealthChangedSign, float, NewHealth);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnMaxHealthChangedSign,float,NewMaxHealth);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnManaChangedSign, float, NewMana);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnMaxManaChangedSign,float,NewMaxMana);
 
 UCLASS(BlueprintType, Blueprintable)
 class PROJECT_IX_API UWC_PlayerHud : public UIXWidgetController
@@ -29,11 +32,17 @@ public:
 	UPROPERTY(BlueprintAssignable, Category="Gas|Attribute")
 	FOnMaxHealthChangedSign OnMaxHealthChangedSign;
 
+	UPROPERTY(BlueprintAssignable, Category="Gas|Attribute")
+	FOnManaChangedSign OnManaChangedSign;
 	
+	UPROPERTY(BlueprintAssignable, Category="Gas|Attribute")
+	FOnMaxManaChangedSign OnMaxManaChangedSign;
 	
 protected:
 	
 	void HealthChanged(const FOnAttributeChangeData& Data) const;
 	void MaxHealthChanged(const FOnAttributeChangeData& Data) const;
 	
+	void ManaChanged(const FOnAttributeChangeData& Data) const;
+	void MaxManaChanged(const FOnAttributeChangeData& Data) const;
 };
