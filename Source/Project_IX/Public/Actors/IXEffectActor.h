@@ -27,7 +27,7 @@ protected:
 	UFUNCTION(BlueprintCallable)
 	void ApplyEffectToTarget(AActor* TargetActor, TSubclassOf<UGameplayEffect> Effect);
 	
-	UPROPERTY(EditAnywhere,Category="Effect")
+	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category="Effect")
 	TSubclassOf<UGameplayEffect> InstantGameplayEffectClass;	
 
 };

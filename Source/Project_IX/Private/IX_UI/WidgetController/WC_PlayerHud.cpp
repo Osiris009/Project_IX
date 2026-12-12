@@ -18,11 +18,14 @@ void UWC_PlayerHud::BroadcastInitValues()
 
 void UWC_PlayerHud::BindCallbacksToDependencies()
 {
+	
+	const UIX_AttributeSet* CharacterAttributeSet = CastChecked<UIX_AttributeSet>(AttributeSet);
+	
 	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(
-		GetIXAttributeSet()->GetHealthAttribute()).AddUObject(this, &ThisClass::HealthChanged);
+		CharacterAttributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::HealthChanged);
 
 	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(
-		GetIXAttributeSet()->GetMaxHealthAttribute()).AddUObject(this, &ThisClass::MaxHealthChanged);
+		CharacterAttributeSet->GetMaxHealthAttribute()).AddUObject(this, &ThisClass::MaxHealthChanged);
 }
 
           
