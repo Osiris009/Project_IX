@@ -19,15 +19,13 @@ UIX_AttributeSet::UIX_AttributeSet()
 	InitMana(50.f);
 	InitMaxMana(100.f);
 }
-
+ 
 void UIX_AttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
-
-	// COND_None means: replicate to everyone who can see this actor.
-	// REPNOTIFY_Always means: fire the OnRep even if the value
-	// didn't visibly change (important � see explanation below).
-
+	
+	//Allows gamecode to specify RepNotify condition: REPNOTIFY_OnChanged (default) or 
+	//REPNOTIFY_Always for when repnotify function is called  */
 	DOREPLIFETIME_CONDITION_NOTIFY(UIX_AttributeSet, Health, COND_None, REPNOTIFY_Always);
 
 	DOREPLIFETIME_CONDITION_NOTIFY(UIX_AttributeSet, MaxHealth, COND_None, REPNOTIFY_Always);
@@ -63,7 +61,6 @@ void UIX_AttributeSet::PreAttributeChange(const FGameplayAttribute& Attribute, f
 
 void UIX_AttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data)
 {
-
 	Super::PostGameplayEffectExecute(Data);
 	// We'll build this out fully in Section 3 Part 2 and Section 7
    // (this is where damage->death logic and UI broadcast hooks live)
