@@ -3,6 +3,9 @@
 
 #include "AbilitySystem/AttributSets/IX_AttributeSet.h"
 
+#include "AbilitySystemBlueprintLibrary.h"
+#include "GameFramework/Character.h"
+
 #include "GameplayEffectExtension.h"
 #include "Net/UnrealNetwork.h" 
 
@@ -19,7 +22,7 @@ UIX_AttributeSet::UIX_AttributeSet()
 	InitMana(50.f);
 	InitMaxMana(100.f);
 }
- 
+          
 void UIX_AttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
@@ -59,12 +62,46 @@ void UIX_AttributeSet::PreAttributeChange(const FGameplayAttribute& Attribute, f
 	
 }
 
+
+
+void UIX_AttributeSet::SetEffectProperties(const FGameplayEffectModCallbackData& Data, FEffectProperties& Props)
+{
+	Props.EffectContextHandle = Data.EffectSpec.GetContext();
+	Props.SourceASC = Props.EffectContextHandle.GetOriginalInstigatorAbilitySystemComponent();
+
+	if (IsValid(Props.SourceASC) && Props.SourceASC->AbilityActorInfo.IsValid() && Props.SourceASC->AbilityActorInfo->AvatarActor.IsValid())
+	{
+		Props.SourceAvatarActor = Props.SourceASC->AbilityActorInfo->AvatarActor.Get();
+		Props.SourceController = Props.SourceASC->AbilityActorInfo->PlayerController.Get();
+		if (Props.SourceController == nullptr && Props.SourceAvatarActor != nullptr)
+		{
+			if (const APawn* Pawn = Cast<APawn>(Props.SourceAvatarActor))
+			{
+				Props.SourceController = Pawn->GetController();
+			}
+		}
+		if (Props.SourceController)
+		{
+			ACharacter* SourceCharacter = Cast<ACharacter>(Props.SourceController->GetPawn());
+		}
+	}
+
+	if (Data.Target.AbilityActorInfo.IsValid() && Data.Target.AbilityActorInfo->AvatarActor.IsValid())
+	{
+		Props.TargetAvatarActor = Data.Target.AbilityActorInfo->AvatarActor.Get();
+		Props.TargetController = Data.Target.AbilityActorInfo->PlayerController.Get();
+		Props.TargetCharacter = Cast<ACharacter>(Props.TargetAvatarActor);
+		Props.TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Props.TargetAvatarActor);
+	}
+}
+
 void UIX_AttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data)
 {
 	Super::PostGameplayEffectExecute(Data);
 	// We'll build this out fully in Section 3 Part 2 and Section 7
    // (this is where damage->death logic and UI broadcast hooks live)
-	
+	FEffectProperties Props;
+	SetEffectProperties(Data, Props);
 	if (Data.EvaluatedData.Attribute == GetDamageAttribute())
 	{
 		// Read how much damage came in, then immediately zero the meta attribute
@@ -120,4 +157,5 @@ void UIX_AttributeSet::OnRep_MaxMana(const FGameplayAttributeData& OldMaxMana) c
 {
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UIX_AttributeSet, MaxMana, OldMaxMana);
 }
+
 

@@ -30,7 +30,7 @@ void AIXEffectActor::ApplyEffectToTarget(AActor* TargetActor, TSubclassOf<UGamep
 	
 	FGameplayEffectContextHandle EffectContextHandle = TargetsASC->MakeEffectContext();
 	EffectContextHandle.AddSourceObject(this);
-	const FGameplayEffectSpecHandle EffectSpecHandle = TargetsASC->MakeOutgoingSpec(Effect,1.0f, EffectContextHandle);
+	const FGameplayEffectSpecHandle EffectSpecHandle = TargetsASC->MakeOutgoingSpec(Effect,ActorLevel, EffectContextHandle);
 
 	const FActiveGameplayEffectHandle ActiveGameplayEffectHandle = TargetsASC->ApplyGameplayEffectSpecToSelf(*EffectSpecHandle.Data.Get());
 	
